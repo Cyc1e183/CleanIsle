@@ -1,0 +1,17 @@
+**/obj/
+**/bin/
+artifacts/
+dist/
+*.user
+.vs/
+*.pfx
+*.key
+*.pem
+*.publishsettings
+.env
+.env.*
+*.suo
+*.userprefs
+*.binlog
+.idea/
+Thumbs.db

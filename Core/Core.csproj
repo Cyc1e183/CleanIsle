@@ -1,0 +1,4 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <ItemGroup><InternalsVisibleTo Include="Tests" /></ItemGroup>
+  <ItemGroup><InternalsVisibleTo Include="UiTests" /></ItemGroup>
+  <ItemGroup><EmbeddedResource Include="agents.json" LogicalName="Jingyu.agents.json" /></ItemGroup></Project>

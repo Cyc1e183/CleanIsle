@@ -1,0 +1,165 @@
+<Window Style="{StaticResource {x:Type Window}}" x:Class="Jingyu.MainWindow" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+ Title="净屿  ·  AI 空间清理" Width="1190" Height="850" MinWidth="960" MinHeight="640" WindowStartupLocation="CenterScreen" Loaded="OnLoaded" Closing="OnClosing">
+ <Grid Background="#F5F8FA">
+  <Grid.ColumnDefinitions><ColumnDefinition Width="172"/><ColumnDefinition/></Grid.ColumnDefinitions>
+  <Border Background="White" BorderBrush="{StaticResource Line}" BorderThickness="0,0,1,0">
+   <DockPanel Margin="13,0">
+    <StackPanel DockPanel.Dock="Top" Orientation="Horizontal" Margin="12,18,0,14">
+     <Border Background="#087A72" Width="34" Height="34" CornerRadius="10">
+      <Canvas><Ellipse Canvas.Left="21" Canvas.Top="6" Width="5" Height="5" Fill="#ABF0C9"/>
+       <Path Data="M4,21 L13,9 L18,15 L21,12 L30,21 Q24,18 17,21 Q11,24 4,21" Fill="White"/>
+       <Path Data="M6,24 Q12,27 18,24 Q24,21 28,24" Stroke="#91EEC3" StrokeThickness="2"/>
+      </Canvas>
+     </Border>
+     <TextBlock Text="净屿" FontSize="21" FontWeight="Bold" VerticalAlignment="Center" Margin="11,0,0,1"/>
+    <TextBlock Text="2.4" FontSize="12" Margin="7,0,0,0" VerticalAlignment="Center" Foreground="{StaticResource Green}"/>
+    </StackPanel>
+    <StackPanel DockPanel.Dock="Bottom" Margin="0,0,0,14">
+     <Button Click="ShowScope" HorizontalContentAlignment="Left"><StackPanel Orientation="Horizontal"><TextBlock Style="{StaticResource Symbol}" Text="&#xE946;"/><TextBlock Text="扫描说明"/></StackPanel></Button>
+     <Button Click="ShowHistory" HorizontalContentAlignment="Left"><StackPanel Orientation="Horizontal"><TextBlock Style="{StaticResource Symbol}" Text="&#xE81C;"/><TextBlock Text="清理记录"/></StackPanel></Button>
+    </StackPanel>
+    <ScrollViewer VerticalScrollBarVisibility="Auto"><StackPanel x:Name="Navigation">
+     <Button Tag="Clean" Click="NavigatePage" Content="智能清理"/>
+     <Button Tag="Overview" Click="NavigatePage" Content="空间总览"/>
+     <Button x:Name="Map" Click="ShowMap" IsEnabled="False" Content="空间地图"/>
+     <Border Height="1" Background="{StaticResource Line}" Margin="12,9"/>
+     <Button Tag="Agents" Click="NavigatePage" Content="应用识别"/>
+     <Button Tag="Duplicates" Click="NavigatePage" Content="重复分析"/>
+     <Button Tag="Tasks" Click="NavigatePage" Content="任务残留"/>
+     <Button Tag="Updates" Click="NavigatePage" Content="更新包"/>
+     <Button Tag="Developer" Click="NavigatePage" Content="开发缓存"/>
+     <Button Tag="Projects" Click="NavigatePage" Content="开发项目"/>
+     <Button Tag="Worktrees" Click="NavigatePage" Content="工作树"/>
+     <Button Tag="Models" Click="NavigatePage" Content="本地模型"/>
+     <Button Tag="Runtime" Click="NavigatePage" Content="运行环境"/>
+     <Border Height="1" Background="{StaticResource Line}" Margin="12,9"/>
+     <Button Tag="Vault" Click="NavigatePage" Content="恢复中心"/>
+     <Button Tag="Rules" Click="NavigatePage" Content="目录规则"/>
+     <Button Tag="Settings" Click="NavigatePage" Content="扫描设置"/>
+    </StackPanel></ScrollViewer>
+   </DockPanel>
+  </Border>
+  <Grid Grid.Column="1" x:Name="CleanPage">
+  <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/><RowDefinition/><RowDefinition Height="Auto"/></Grid.RowDefinitions>
+  <TextBlock Margin="32,22,32,0" FontSize="22" FontWeight="SemiBold" Text="智能清理"/>
+  <Border Grid.Row="1" Margin="32,22,32,0" Height="183" CornerRadius="18">
+   <Border.Background><LinearGradientBrush StartPoint="0,0.6" EndPoint="1,0.3"><GradientStop Color="#103947"/><GradientStop Offset="0.56" Color="#0B575C"/><GradientStop Offset="1" Color="#177F79"/></LinearGradientBrush></Border.Background>
+   <Grid TextElement.Foreground="White">
+    <Viewbox HorizontalAlignment="Right" Width="430" Height="181" VerticalAlignment="Bottom" Stretch="Fill">
+     <Canvas Width="430" Height="181" ClipToBounds="True">
+      <Ellipse Width="123" Height="123" Canvas.Left="164" Canvas.Top="14" Fill="#094FF7DC"/>
+      <Ellipse Width="96" Height="96" Canvas.Left="177.5" Canvas.Top="27.5" Stroke="#3046C5B1" StrokeThickness="1"/>
+      <Ellipse Width="69" Height="69" Canvas.Left="191" Canvas.Top="41" Fill="#F6E8BA"/>
+      <Path Fill="#48A99B" Data="M16,141 Q73,94 101,104 L144,83 Q152,78 160,83 L202,100 L245,72 Q252,68 259,75 L323,111 L372,91 L430,119 L430,156 L32,156Z"/>
+      <Path Fill="#238981" Data="M0,155 L67,126 L97,129 L175,87 Q185,82 193,88 L226,105 L250,100 L305,124 L356,102 L386,112 L430,100 L430,162 L0,162Z"/>
+      <Path Fill="#125F65" Data="M0,171 L80,144 Q130,132 153,138 L217,111 Q229,105 237,110 L250,114 L288,95 Q298,90 309,97 L369,127 L430,110 L430,161 L0,175Z"/>
+      <Path Fill="#35A395" Data="M0,148 H430 V162 Q430,181 412,181 H0 Z"/>
+      <Path Fill="#157674" Data="M0,158 Q92,145 161,159 Q220,172 300,159 Q360,148 430,153 V162 Q430,181 412,181 H0Z"/>
+      <Path Stroke="#82D2BA" StrokeThickness="1.4" StrokeStartLineCap="Round" StrokeEndLineCap="Round" Data="M191,152 H254 M219,155 H266 M212,159 H241 M205,164 H229 M234,164 H248 M221,170 H233 M183,160 H197 M329,161 H355 M140,167 H163"/>
+      <Path Fill="#0B4B52" Data="M259,145 L300,133 L321,132 L373,119 L430,127 V145 Z M312,134 L319,120 H316 L323,107 L330,120 H327 L334,134Z M350,128 L356,116 H353 L358,105 L364,116 H362 L368,128Z M369,124 L379,105 H375 L383,90 L391,105 H387 L397,124Z M139,149 L146,136 H143 L149,124 L155,136 H152 L158,149Z M100,149 L134,142 L189,149Z"/>
+      <Path Stroke="#C8EBDC" StrokeLineJoin="Round" StrokeThickness="1.6" Data="M116,58 Q121,57 125,62 Q128,56 134,55 M147,42 Q151,41 155,45 Q157,41 162,40 M167,60 Q170,59 173,62 Q176,58 179,58"/>
+      <Rectangle Canvas.Top="140" Width="145" Height="41"><Rectangle.Fill><LinearGradientBrush StartPoint="0,0.5" EndPoint="1,0.5"><GradientStop Color="#0B575C"/><GradientStop Offset="1" Color="#000B575C"/></LinearGradientBrush></Rectangle.Fill></Rectangle>
+     </Canvas>
+    </Viewbox>
+    <Grid Margin="30,20,24,20">
+     <Grid.ColumnDefinitions><ColumnDefinition/><ColumnDefinition Width="300"/></Grid.ColumnDefinitions>
+     <StackPanel VerticalAlignment="Center">
+      <TextBlock x:Name="Headline" Text="正在扫描" Foreground="#CEEBE6" FontSize="15"/>
+      <StackPanel Orientation="Horizontal" Margin="-2,0,0,9">
+       <TextBlock x:Name="Amount" FontSize="46" FontWeight="SemiBold" Text="—"/>
+       <TextBlock x:Name="Unit" FontSize="21" Margin="9,0,0,8" VerticalAlignment="Bottom"/>
+       <TextBlock x:Name="FileCount" Margin="18,0,0,10" VerticalAlignment="Bottom" Foreground="#D7EFED"/>
+      </StackPanel>
+      <Grid Margin="0,1,52,8" HorizontalAlignment="Stretch" Height="7">
+       <Border Background="#28FFFFFF" CornerRadius="4"/>
+       <Grid x:Name="Chart"/>
+       <ProgressBar x:Name="Spinner" IsIndeterminate="True" Foreground="#80E4CD" Background="#1FFFFFFF" BorderThickness="0"/>
+      </Grid>
+      <Viewbox Stretch="Uniform" StretchDirection="DownOnly" HorizontalAlignment="Left" Height="24"><StackPanel x:Name="Legend" Orientation="Horizontal" Height="24"/></Viewbox>
+     </StackPanel>
+     <Button x:Name="Rescan" Grid.Column="1" Background="White" Foreground="#11594F" HorizontalAlignment="Right" VerticalAlignment="Top" Padding="15,9" Click="RescanClick">
+      <StackPanel Orientation="Horizontal"><TextBlock Style="{StaticResource Symbol}" Text="&#xE72C;"/><TextBlock x:Name="RescanLabel" Text="重新扫描" FontWeight="SemiBold"/></StackPanel>
+     </Button>
+    </Grid>
+   </Grid>
+  </Border>
+  <DockPanel Grid.Row="2" Margin="32,19,32,13" LastChildFill="False">
+   <TextBlock Text="清理项目" FontWeight="SemiBold" FontSize="19" VerticalAlignment="Center"/>
+   <StackPanel x:Name="Filters" Orientation="Horizontal" Margin="18,0,0,0">
+    <Button Content="全部" Click="FilterClick" Tag="0" Padding="14,6"/>
+    <Button Content="推荐" Click="FilterClick" Tag="1" Padding="14,6"/>
+    <Button Content="需确认" Click="FilterClick" Tag="2" Padding="14,6"/>
+   </StackPanel>
+   <Button x:Name="AgeButton" Click="AgeClick" Padding="12,7" DockPanel.Dock="Right" Background="White" BorderBrush="{StaticResource Line}">
+    <StackPanel Orientation="Horizontal"><TextBlock Style="{StaticResource Symbol}" Text="&#xE787;" FontSize="14"/><TextBlock x:Name="Age" Text="保留最近 7 天"/><TextBlock Style="{StaticResource Symbol}" Text="&#xE70D;" FontSize="11" Margin="10,0,0,0"/></StackPanel>
+   </Button>
+  </DockPanel>
+  <Border Grid.Row="3" Margin="32,0,32,14" Background="White" CornerRadius="12" BorderThickness="1" BorderBrush="{StaticResource Line}">
+   <Grid>
+    <ScrollViewer x:Name="Scroll" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+     <StackPanel x:Name="Rows" Margin="7,3"/>
+    </ScrollViewer>
+    <TextBlock Name="Empty" Foreground="{StaticResource Dim}" HorizontalAlignment="Center" VerticalAlignment="Center" TextAlignment="Center" TextWrapping="Wrap" Margin="24"/>
+   </Grid>
+  </Border>
+  <Border Grid.Row="4" Background="White" BorderThickness="0,1,0,0" BorderBrush="{StaticResource Line}" Padding="32,15">
+   <DockPanel LastChildFill="False">
+    <Button DockPanel.Dock="Right" x:Name="CleanButton" Style="{StaticResource Primary}" MinWidth="138" Click="CleanClick" IsEnabled="False">
+     <StackPanel Orientation="Horizontal"><TextBlock Style="{StaticResource Symbol}" Text="&#xE74D;"/><TextBlock Text="清理所选" FontSize="15"/></StackPanel>
+    </Button>
+    <Button DockPanel.Dock="Right" x:Name="ClearButton" Content="取消选择" Margin="0,0,12,0" Click="ClearClick"/>
+    <Button x:Name="Recommend" Click="RecommendClick" Background="#E2F5EF" Foreground="{StaticResource Green}" Content="勾选推荐项" FontWeight="SemiBold" Padding="16,10"/>
+    <StackPanel VerticalAlignment="Center" Margin="20,0,0,0">
+     <TextBlock x:Name="Selected" FontSize="15" FontWeight="SemiBold" Text="未选择文件"/>
+     <TextBlock x:Name="Status" Foreground="{StaticResource Dim}" FontSize="12" Margin="0,4,0,0" Text="仅在本机扫描"/>
+    </StackPanel>
+   </DockPanel>
+  </Border>
+  </Grid>
+  <Grid Grid.Column="1" x:Name="Explore" Visibility="Collapsed" Margin="30,24">
+   <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/><RowDefinition/><RowDefinition Height="Auto"/></Grid.RowDefinitions>
+   <DockPanel><Button x:Name="RefreshPage" Click="RescanClick" DockPanel.Dock="Right" Background="White" BorderBrush="{StaticResource Line}" Content="重新扫描"/><TextBlock x:Name="PageTitle" FontSize="24" FontWeight="SemiBold"/></DockPanel>
+   <TextBlock x:Name="PageHint" Grid.Row="1" Margin="0,9,0,18" Foreground="{StaticResource Dim}" TextWrapping="Wrap" LineHeight="22"/>
+   <DockPanel Grid.Row="2" Margin="0,0,0,13">
+    <StackPanel x:Name="PageActions" DockPanel.Dock="Right" Orientation="Horizontal"/>
+    <Border Background="White" CornerRadius="8" BorderThickness="1" BorderBrush="{StaticResource Line}" Padding="12,9" MaxWidth="460" HorizontalAlignment="Left" MinWidth="252">
+     <DockPanel><TextBlock Style="{StaticResource Symbol}" Text="&#xE721;" Foreground="{StaticResource Dim}"/>
+      <Grid><TextBlock x:Name="QueryHint" Text="按名称或路径搜索" Foreground="{StaticResource Dim}"/><TextBox x:Name="Query" AutomationProperties.Name="搜索" BorderThickness="0" Background="Transparent" TextChanged="QueryChanged"/></Grid>
+     </DockPanel>
+    </Border>
+   </DockPanel>
+   <Border Grid.Row="3" CornerRadius="12" Background="White" BorderBrush="{StaticResource Line}" BorderThickness="1" Padding="8">
+    <Grid><ListBox Name="Entries" Foreground="{StaticResource Ink}" BorderThickness="0" SelectionChanged="EntryChanged" ScrollViewer.HorizontalScrollBarVisibility="Disabled" HorizontalContentAlignment="Stretch" VirtualizingPanel.VirtualizationMode="Recycling">
+     <ListBox.ItemContainerStyle>
+      <Style TargetType="ListBoxItem">
+       <Setter Property="HorizontalContentAlignment" Value="Stretch"/>
+       <Setter Property="Cursor" Value="Hand"/>
+       <Setter Property="Template"><Setter.Value><ControlTemplate TargetType="ListBoxItem">
+        <Border x:Name="bg" Background="Transparent" CornerRadius="7" BorderThickness="3,0,0,0"><ContentPresenter/></Border>
+        <ControlTemplate.Triggers>
+         <Trigger Property="IsMouseOver" Value="True"><Setter TargetName="bg" Property="Background" Value="#F1F8F8"/></Trigger>
+         <Trigger Property="IsSelected" Value="True"><Setter TargetName="bg" Property="Background" Value="#E6F5F1"/><Setter TargetName="bg" Property="BorderBrush" Value="{StaticResource Green}"/></Trigger>
+         <Trigger Property="IsKeyboardFocused" Value="True"><Setter TargetName="bg" Property="BorderBrush" Value="#278E9E"/></Trigger>
+        </ControlTemplate.Triggers>
+       </ControlTemplate></Setter.Value></Setter>
+      </Style>
+     </ListBox.ItemContainerStyle>
+     <ListBox.ItemTemplate><DataTemplate>
+      <Border Padding="12,13" BorderBrush="{StaticResource Line}" BorderThickness="0,0,0,1" ToolTip="{Binding Location}">
+       <Grid><Grid.ColumnDefinitions><ColumnDefinition/><ColumnDefinition Width="168"/></Grid.ColumnDefinitions>
+        <StackPanel VerticalAlignment="Center" Margin="0,0,14,0"><TextBlock Text="{Binding Name}" TextTrimming="CharacterEllipsis" FontSize="15" FontWeight="SemiBold"/><TextBlock Text="{Binding Note}" Foreground="{StaticResource Dim}" TextTrimming="CharacterEllipsis" FontSize="13" Margin="0,5,0,0"/></StackPanel>
+        <StackPanel Grid.Column="1" HorizontalAlignment="Right"><TextBlock HorizontalAlignment="Right" FontWeight="SemiBold" FontSize="15" Text="{Binding Value}"/><TextBlock HorizontalAlignment="Right" Text="{Binding Caption}" Foreground="{StaticResource Green}" FontSize="12" Margin="0,5,0,0"/></StackPanel>
+       </Grid>
+      </Border>
+     </DataTemplate></ListBox.ItemTemplate>
+    </ListBox>
+    <TextBlock x:Name="NoEntries" HorizontalAlignment="Center" VerticalAlignment="Center" Foreground="{StaticResource Dim}" IsHitTestVisible="False"/>
+    </Grid>
+   </Border>
+   <StackPanel Grid.Row="4" Margin="0,15,0,0">
+    <TextBox x:Name="PathLabel" IsReadOnly="True" TextWrapping="Wrap" BorderThickness="0" Background="Transparent" MaxHeight="64" VerticalScrollBarVisibility="Auto" Foreground="{StaticResource Dim}"/>
+    <DockPanel Margin="0,10,0,0"><StackPanel x:Name="RowActions" Orientation="Horizontal" DockPanel.Dock="Right"/><TextBlock x:Name="PageSummary" VerticalAlignment="Center" TextWrapping="Wrap" FontSize="13" Foreground="{StaticResource Dim}"/></DockPanel>
+   </StackPanel>
+  </Grid>
+ </Grid>
+</Window>

@@ -1,0 +1,17 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <UseWPF>true</UseWPF>
+    <AssemblyName>净屿</AssemblyName>
+    <RootNamespace>Jingyu</RootNamespace>
+    <ApplicationIcon>island.ico</ApplicationIcon>
+    <Product>净屿 · AI 空间清理</Product>
+    <Version>2.4.0</Version>
+    <RuntimeIdentifier>win-x64</RuntimeIdentifier>
+    <SelfContained>false</SelfContained>
+    <PublishSingleFile>true</PublishSingleFile>
+    <DebugType>embedded</DebugType>
+  </PropertyGroup>
+  <ItemGroup><ProjectReference Include="../Core/Core.csproj" /></ItemGroup>
+  <ItemGroup><InternalsVisibleTo Include="UiTests" /></ItemGroup>
+</Project>
